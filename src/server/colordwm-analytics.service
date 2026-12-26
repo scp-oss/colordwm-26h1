@@ -1,0 +1,44 @@
+[Unit]
+Description=colordwm analytics collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=colordwm
+Group=colordwm
+ExecStart=/usr/local/bin/colordwm-analytics -listen=127.0.0.1:8080 -behind-cloudflare -data=/var/lib/colordwm-analytics
+EnvironmentFile=/etc/colordwm-analytics.env
+Restart=always
+RestartSec=3
+UMask=0077
+
+# No privileged ports: the service only listens on loopback, cloudflared fronts it.
+CapabilityBoundingSet=
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+RestrictFileSystems=ext4 tmpfs proc sysfs devtmpfs
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+ReadWritePaths=/var/lib/colordwm-analytics
+
+[Install]
+WantedBy=multi-user.target

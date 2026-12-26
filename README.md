@@ -9,8 +9,10 @@
 | Папка | Что |
 |---|---|
 | `bin/dwm_lut.dll` | собранная библиотека colordwm с поддержкой 28000 (sha256 в `SHA256SUMS.txt`) |
-| `patches/colordwm-1b1fafa-win11-28000.patch` | исходник изменений к colordwm `1b1fafa` (полностью, как собрано, включая диагностику в лог) |
-| `patches/build.cmd` | сборка в VS 2022 (cl + MinHook из исходников) |
+| `src/` | **полный исходник** colordwm с изменениями для 28000 (из него собрана `bin/dwm_lut.dll`) |
+| `src/lutdwm/build.cmd` | сборка dll в VS 2022: запустить из папки `src/lutdwm` (cl + MinHook из исходников, без vcpkg) |
+| `patches/colordwm-1b1fafa-win11-28000.patch` | те же изменения одним патчем к colordwm `1b1fafa` |
+| `MODIFICATIONS.md` | что и когда изменено (требование GPL-3.0) |
 | `lut/titan-27a6mr-user.cube` | поправка, подобранная на глаз владельцем монитора (тёмные тона без оранжевого) |
 | `lut/titan-27a6mr-base.cube` | исходная поправка (белый к синему, тёмные чуть синее) |
 | `lut/mklut3.py` | генератор своих LUT: гамма 2.2 для SDR-диапазона + гейны R/G/B для светлых и тёмных |
@@ -51,4 +53,4 @@ colordwm внедряется в `dwm.exe`. На неподдержанной с
 
 ## Лицензия
 
-GPL-3.0, как у colordwm (`LICENSE`), MinHook — `LICENSE-THIRD-PARTY`.
+**GPL-3.0** — производная работа от [colordwm](https://github.com/suborned/colordwm) (© его авторы), текст в `LICENSE`. Изменения описаны в `MODIFICATIONS.md`. MinHook — BSD-2, `LICENSE-THIRD-PARTY`. Программа поставляется без каких-либо гарантий.
